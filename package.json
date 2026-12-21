@@ -1,0 +1,33 @@
+{
+  "name": "ma-bina-ul-muhajirin-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "tsx scripts/local-api-server.ts",
+    "build": "tsc && vite build",
+    "typecheck:api": "tsc -p tsconfig.api.json",
+    "db:setup": "tsx scripts/setup-db.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vercel/node": "^42.0.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "dotenv": "^18.0.10",
+    "tailwindcss": "^4.1.6",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
