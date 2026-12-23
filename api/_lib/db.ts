@@ -158,10 +158,29 @@ export async function ensureSchema(sql: NeonSql): Promise<void> {
     )
   `;
 
+  await sql`
+    CREATE TABLE IF NOT EXISTS visitor_events (
+      id BIGSERIAL PRIMARY KEY,
+      event_type TEXT NOT NULL DEFAULT 'pageview',
+      page_key TEXT NOT NULL,
+      path TEXT NOT NULL DEFAULT '/',
+      visitor_id TEXT NOT NULL,
+      session_id TEXT NOT NULL,
+      device_type TEXT NOT NULL DEFAULT 'desktop',
+      browser TEXT NOT NULL DEFAULT 'Lainnya',
+      referrer_host TEXT NOT NULL DEFAULT 'Langsung',
+      meta_label TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `;
+
   await sql`CREATE INDEX IF NOT EXISTS idx_news_sort ON news_items (sort_order, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_news_category ON news_items (category)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_gallery_sort ON gallery_items (sort_order, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_ppdb_created ON ppdb_submissions (created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_ppdb_status ON ppdb_submissions (status)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_messages_created ON contact_messages (created_at DESC)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_analytics_created ON visitor_events (created_at DESC)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_analytics_event_created ON visitor_events (event_type, created_at DESC)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_analytics_page_created ON visitor_events (page_key, created_at DESC)`;
 }

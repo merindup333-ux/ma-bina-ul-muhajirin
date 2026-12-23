@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import { PPDB_LAST_KEY } from '../utils/storage';
+import { trackAnalyticsEvent } from '../utils/analytics';
 import type { PpdbSubmission, RouteKey } from '../types';
 import { SchoolLogo } from '../components/SchoolLogo';
 
@@ -103,6 +104,11 @@ export function PpdbPage({ onNavigate, onNotify }: PpdbPageProps) {
       // Ignore storage quota issues gracefully
     }
     addPpdbSubmission(record);
+    trackAnalyticsEvent({
+      eventType: 'ppdb_submit',
+      pageKey: 'ppdb',
+      metaLabel: record.programTrack,
+    });
 
     setSubmission(record);
     onNotify('Formulir berhasil dibuat & tercatat! Silakan konfirmasi ke WhatsApp Panitia.');

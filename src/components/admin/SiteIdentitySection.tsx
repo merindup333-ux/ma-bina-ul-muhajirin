@@ -79,13 +79,21 @@ export function SiteIdentitySection({ onNotify }: { onNotify: (msg: string) => v
           description="Perubahan di sini otomatis tampil di Header, Footer, Hero, Kartu PPDB, dan judul tab browser."
         >
           <div className="space-y-5">
-            <ImageField
-              label="Logo Resmi Madrasah"
-              hint="Disarankan PNG/JPG persegi. Jika dikosongkan akan menampilkan emblem vektor cadangan."
-              value={siteInfo.logoImage}
-              onChange={(val) => setField('logoImage', val)}
-              isLogo
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <ImageField
+                label="Logo Resmi Madrasah"
+                hint="Disarankan PNG/JPG persegi. Jika dikosongkan akan menampilkan emblem vektor cadangan."
+                value={siteInfo.logoImage}
+                onChange={(val) => setField('logoImage', val)}
+                isLogo
+              />
+              <ImageField
+                label="Foto Kepala Madrasah"
+                hint="Ditampilkan di atas nama Kepala Madrasah pada Beranda & halaman Profil. Unggah foto resmi persegi/portrait (wajah di tengah atas) atau tempel URL."
+                value={siteInfo.principalPhoto}
+                onChange={(val) => setField('principalPhoto', val)}
+              />
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <TextInput

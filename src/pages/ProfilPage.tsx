@@ -2,7 +2,7 @@ import { ArrowRight, Award, MapPin, ShieldCheck, Star } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import type { RouteKey } from '../types';
 import { Reveal } from '../components/Reveal';
-import { SchoolLogo } from '../components/SchoolLogo';
+import { PrincipalAvatar } from '../components/PrincipalAvatar';
 
 interface ProfilPageProps {
   onNavigate: (route: RouteKey) => void;
@@ -77,7 +77,12 @@ export function ProfilPage({ onNavigate }: ProfilPageProps) {
               <div className="rounded-3xl bg-[#0B3B2E] text-white p-8 shadow-xl relative overflow-hidden">
                 <div className="absolute inset-0 bg-khatam-dark opacity-80" />
                 <div className="relative z-10 flex flex-col items-center text-center">
-                  <SchoolLogo size="xl" className="mb-5" />
+                  <PrincipalAvatar
+                    src={siteInfo.principalPhoto}
+                    name={siteInfo.principal}
+                    size="md"
+                    className="mb-5"
+                  />
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C59B42]/20 border border-[#DEC07A]/40 text-xs font-semibold text-[#DEC07A]">
                     <Award className="w-3.5 h-3.5" />
                     Terakreditasi {siteInfo.accreditation} · {siteInfo.accreditationNote}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Activity,
   BellRing,
   Building2,
   ClipboardList,
@@ -22,6 +23,7 @@ import type { AdminSectionKey, RouteKey } from '../types';
 import { SchoolLogo } from '../components/SchoolLogo';
 import { AdminLogin } from '../components/admin/AdminLogin';
 import { DashboardSection } from '../components/admin/DashboardSection';
+import { AnalyticsAdminSection } from '../components/admin/AnalyticsAdminSection';
 import { BroadcastAdminSection } from '../components/admin/BroadcastAdminSection';
 import { SiteIdentitySection } from '../components/admin/SiteIdentitySection';
 import { HomeContentSection } from '../components/admin/HomeContentSection';
@@ -45,6 +47,7 @@ const MENU_ITEMS: {
   icon: typeof LayoutDashboard;
 }[] = [
   { key: 'ringkasan', label: 'Ringkasan', desc: 'Statistik, status bagian & pintasan', icon: LayoutDashboard },
+  { key: 'analitik', label: 'Analitik Pengunjung', desc: 'Trafik harian, halaman populer & sumber', icon: Activity },
   { key: 'broadcast', label: 'Broadcast Atas', desc: 'Pengumuman berjalan di bagian atas web', icon: Megaphone },
   { key: 'identitas', label: 'Identitas & Navigasi', desc: 'Logo, info resmi, WA, peta, menu & footer', icon: Settings2 },
   { key: 'beranda', label: 'Halaman Beranda', desc: 'Hero, statistik, sambutan & banner PPDB', icon: Home },
@@ -326,6 +329,7 @@ export function AdminPage({ onNavigatePublic, onNotify }: AdminPageProps) {
               onNotify={onNotify}
             />
           )}
+          {section === 'analitik' && <AnalyticsAdminSection onNotify={onNotify} />}
           {section === 'broadcast' && <BroadcastAdminSection onNotify={onNotify} />}
           {section === 'identitas' && <SiteIdentitySection onNotify={onNotify} />}
           {section === 'beranda' && <HomeContentSection onNotify={onNotify} />}

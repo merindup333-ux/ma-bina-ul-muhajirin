@@ -155,8 +155,8 @@ export function BroadcastAdminSection({ onNotify }: { onNotify: (msg: string) =>
               value={draft.speed}
               onChange={(v) => setDraft((prev) => ({ ...prev, speed: v }))}
               options={[
-                { label: 'Lambat (Nyaman Dibaca)', value: 'slow' },
-                { label: 'Sedang (Rekomendasi)', value: 'normal' },
+                { label: 'Lambat (Rekomendasi · Nyaman Dibaca)', value: 'slow' },
+                { label: 'Sedang', value: 'normal' },
                 { label: 'Cepat', value: 'fast' },
               ]}
             />

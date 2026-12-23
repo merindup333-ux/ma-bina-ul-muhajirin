@@ -42,10 +42,10 @@ const THEME_STYLES: Record<
   },
 };
 
-const SPEED_SECONDS: Record<BroadcastSpeed, number> = {
-  slow: 48,
-  normal: 30,
-  fast: 18,
+const SPEED_PX_PER_SEC: Record<BroadcastSpeed, number> = {
+  slow: 22,
+  normal: 36,
+  fast: 58,
 };
 
 interface BroadcastTickerProps {
@@ -97,8 +97,13 @@ export function BroadcastTicker({
   if (dismissed && !previewMode) return null;
 
   const theme = THEME_STYLES[config.theme] ?? THEME_STYLES.gold;
-  // Scale animation duration lightly by number of items so reading pace stays steady
-  const durationSec = Math.max(12, Math.round(SPEED_SECONDS[config.speed] * (activeItems.length / 2.2)));
+  // Estimate track pixel width so reading pace stays genuinely steady and unhurried
+  const estimatedWidthPx = activeItems.reduce(
+    (sum, item) => sum + (item.text.length + item.badge.length) * 7.2 + 120,
+    0
+  );
+  const pxPerSec = SPEED_PX_PER_SEC[config.speed] ?? SPEED_PX_PER_SEC.slow;
+  const durationSec = Math.max(24, Math.round(estimatedWidthPx / pxPerSec));
 
   const handleDismiss = () => {
     setDismissed(true);

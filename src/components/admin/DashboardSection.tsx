@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   BookOpen,
@@ -179,6 +180,7 @@ export function DashboardSection({
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
+                { label: 'Analitik Pengunjung Website', key: 'analitik' as AdminSectionKey, icon: Activity },
                 { label: 'Atur Broadcast Berjalan Atas', key: 'broadcast' as AdminSectionKey, icon: Megaphone },
                 { label: 'Edit Hero & Sambutan Beranda', key: 'beranda' as AdminSectionKey, icon: Home },
                 { label: 'Kelola Berita & Prestasi', key: 'berita' as AdminSectionKey, icon: Newspaper },

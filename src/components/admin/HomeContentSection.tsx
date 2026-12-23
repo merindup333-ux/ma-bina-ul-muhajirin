@@ -31,24 +31,36 @@ export function HomeContentSection({ onNotify }: { onNotify: (msg: string) => vo
   const { data, saveSiteChanges } = useSiteData();
   const [tab, setTab] = useState<Tab>('hero');
   const [hc, setHc] = useState<HomeContent>(() => JSON.parse(JSON.stringify(data.homeContent)));
+  const [principalPhoto, setPrincipalPhoto] = useState<string>(data.siteInfo.principalPhoto ?? '');
 
   useEffect(() => {
     setHc(JSON.parse(JSON.stringify(data.homeContent)));
   }, [data.homeContent]);
 
-  const dirty = JSON.stringify(hc) !== JSON.stringify(data.homeContent);
+  useEffect(() => {
+    setPrincipalPhoto(data.siteInfo.principalPhoto ?? '');
+  }, [data.siteInfo.principalPhoto]);
+
+  const dirty =
+    JSON.stringify(hc) !== JSON.stringify(data.homeContent) ||
+    principalPhoto !== (data.siteInfo.principalPhoto ?? '');
 
   const setField = <K extends keyof HomeContent>(key: K, val: HomeContent[K]) =>
     setHc((prev) => ({ ...prev, [key]: val }));
 
   const handleSave = () => {
-    const res = saveSiteChanges({ ...data, homeContent: hc });
+    const res = saveSiteChanges({
+      ...data,
+      homeContent: hc,
+      siteInfo: { ...data.siteInfo, principalPhoto },
+    });
     if (res.ok) onNotify('Konten Beranda berhasil diperbarui.');
     else onNotify(res.error ?? 'Gagal menyimpan.');
   };
 
   const handleDiscard = () => {
     setHc(JSON.parse(JSON.stringify(data.homeContent)));
+    setPrincipalPhoto(data.siteInfo.principalPhoto ?? '');
     onNotify('Perubahan Beranda dibatalkan.');
   };
 
@@ -220,9 +232,15 @@ export function HomeContentSection({ onNotify }: { onNotify: (msg: string) => vo
         <div className="space-y-6">
           <SectionCard
             title="Sambutan Kepala Madrasah"
-            description="Nama Kepala Madrasah dan Logo disinkronkan dari menu Identitas & Pengaturan."
+            description="Nama Kepala Madrasah dan Logo disinkronkan dari menu Identitas & Pengaturan. Foto Kepala Madrasah juga tampil di halaman Profil."
           >
             <div className="space-y-4">
+              <ImageField
+                label="Foto Kepala Madrasah"
+                hint="Tampil di atas nama Kepala Madrasah. Disarankan foto resmi portrait/persegi (wajah di tengah atas). Kosongkan untuk menampilkan bingkai siluet resmi."
+                value={principalPhoto}
+                onChange={setPrincipalPhoto}
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <TextInput
                   label="Label Atas Kartu Pimpinan"

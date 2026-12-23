@@ -12,7 +12,8 @@ import { BeritaPage } from './pages/BeritaPage';
 import { GaleriPage } from './pages/GaleriPage';
 import { PpdbPage } from './pages/PpdbPage';
 import { KontakPage } from './pages/KontakPage';
-import type { GalleryItem, NewsItem, RouteKey } from './types';
+import { trackAnalyticsEvent } from './utils/analytics';
+import type { GalleryItem, NewsItem, PublicRouteKey, RouteKey } from './types';
 
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((mod) => ({ default: mod.AdminPage }))
@@ -93,6 +94,27 @@ function AppShell() {
     }, 3400);
   };
 
+  // Track public pageviews anonymously (never tracks /mabinaulmuhajirin/admin)
+  useEffect(() => {
+    if (route === 'admin') return;
+    trackAnalyticsEvent({
+      eventType: 'pageview',
+      pageKey: route as PublicRouteKey,
+      path: window.location.pathname || '/',
+    });
+  }, [route]);
+
+  const handleSelectArticle = (article: NewsItem) => {
+    setSelectedArticle(article);
+    if (route !== 'admin') {
+      trackAnalyticsEvent({
+        eventType: 'article_read',
+        pageKey: route as PublicRouteKey,
+        metaLabel: article.title,
+      });
+    }
+  };
+
   const navigate = (next: RouteKey) => {
     const nextPath = buildPathForRoute(next);
     if (window.location.pathname !== nextPath || window.location.hash) {
@@ -154,7 +176,7 @@ function AppShell() {
         {route === 'beranda' && (
           <HomePage
             onNavigate={navigate}
-            onSelectArticle={setSelectedArticle}
+            onSelectArticle={handleSelectArticle}
             onOpenLightbox={(index) =>
               setLightboxState({ items: data.galleryItems, index })
             }
@@ -163,7 +185,7 @@ function AppShell() {
         {route === 'profil' && <ProfilPage onNavigate={navigate} />}
         {route === 'akademik' && <AkademikPage onNavigate={navigate} />}
         {route === 'berita' && (
-          <BeritaPage onNavigate={navigate} onSelectArticle={setSelectedArticle} />
+          <BeritaPage onNavigate={navigate} onSelectArticle={handleSelectArticle} />
         )}
         {route === 'galeri' && (
           <GaleriPage
@@ -185,7 +207,14 @@ function AppShell() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Chat WhatsApp Panitia ${data.siteInfo.shortName}`}
+          onClick={() =>
+            trackAnalyticsEvent({
+              eventType: 'wa_click',
+              pageKey: route as PublicRouteKey,
+              metaLabel: 'Tombol WA Mengambang',
+            })
+          }
+          aria-label={`Chat WhatsApp Admin ${data.siteInfo.shortName}`}
           className={`fixed bottom-5 right-5 z-30 h-12 px-4 rounded-full bg-[#0B3B2E] text-white shadow-xl ring-1 ring-[#DEC07A]/60 hover:bg-[#115240] transition-all duration-300 flex items-center gap-2 no-print ${
             showFloatingWa || route !== 'beranda'
               ? 'opacity-100 translate-y-0 pointer-events-auto'

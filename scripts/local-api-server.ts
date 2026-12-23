@@ -8,6 +8,7 @@ import siteHandler from '../api/site';
 import authHandler from '../api/auth';
 import ppdbHandler from '../api/ppdb';
 import messagesHandler from '../api/messages';
+import analyticsHandler from '../api/analytics';
 
 dotenv.config({ path: '.env.local', override: true });
 
@@ -19,6 +20,7 @@ const ROUTES: Record<string, (req: VercelRequest, res: VercelResponse) => unknow
   '/api/auth': authHandler,
   '/api/ppdb': ppdbHandler,
   '/api/messages': messagesHandler,
+  '/api/analytics': analyticsHandler,
 };
 
 function readRawBody(req: http.IncomingMessage): Promise<string> {

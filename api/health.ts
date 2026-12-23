@@ -33,7 +33,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         (SELECT COUNT(*)::int FROM gallery_items) AS gallery_items,
         (SELECT COUNT(*)::int FROM ppdb_submissions) AS ppdb_submissions,
         (SELECT COUNT(*)::int FROM contact_messages) AS contact_messages,
-        (SELECT COUNT(*)::int FROM admin_users) AS admin_users
+        (SELECT COUNT(*)::int FROM admin_users) AS admin_users,
+        (SELECT COUNT(*)::int FROM visitor_events) AS visitor_events
     `) as Record<string, number>[];
 
     return res.status(200).json({

@@ -12,6 +12,7 @@ export type PublicRouteKey = Exclude<RouteKey, 'admin'>;
 
 export type AdminSectionKey =
   | 'ringkasan'
+  | 'analitik'
   | 'broadcast'
   | 'identitas'
   | 'beranda'
@@ -77,6 +78,7 @@ export interface SiteInfo {
   accreditationNote: string;
   status: string;
   principal: string;
+  principalPhoto: string;
   logoImage: string;
   locationShort: string;
   addressShort: string;
@@ -421,4 +423,52 @@ export interface BackupPayload {
   siteData: SiteData;
   ppdbSubmissions?: PpdbSubmission[];
   contactMessages?: ContactMessage[];
+}
+
+export type AnalyticsEventType = 'pageview' | 'article_read' | 'wa_click' | 'ppdb_submit';
+export type AnalyticsRange = '7d' | '30d' | '90d' | 'all';
+export type AnalyticsDeviceType = 'mobile' | 'tablet' | 'desktop';
+
+export interface AnalyticsDailyPoint {
+  date: string;
+  label: string;
+  pageviews: number;
+  visitors: number;
+}
+
+export interface AnalyticsRecentEvent {
+  id: number;
+  eventType: AnalyticsEventType;
+  pageKey: string;
+  path: string;
+  deviceType: AnalyticsDeviceType;
+  browser: string;
+  referrerHost: string;
+  metaLabel: string;
+  createdAt: string;
+}
+
+export interface AnalyticsReport {
+  range: AnalyticsRange;
+  source: 'neon' | 'local';
+  generatedAt: string;
+  summary: {
+    totalPageviews: number;
+    uniqueVisitors: number;
+    totalSessions: number;
+    todayPageviews: number;
+    todayVisitors: number;
+    onlineNow: number;
+    pagesPerSession: number;
+    articleReads: number;
+    waClicks: number;
+    ppdbSubmits: number;
+  };
+  daily: AnalyticsDailyPoint[];
+  topPages: { pageKey: string; views: number; visitors: number }[];
+  devices: { deviceType: string; count: number }[];
+  browsers: { browser: string; count: number }[];
+  referrers: { referrerHost: string; count: number }[];
+  topArticles: { title: string; reads: number }[];
+  recent: AnalyticsRecentEvent[];
 }

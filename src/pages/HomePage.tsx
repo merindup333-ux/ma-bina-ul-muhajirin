@@ -16,7 +16,7 @@ import {
 import { useSiteData } from '../context/SiteDataContext';
 import type { HeroStatIconName, NewsItem, ProgramItem, RouteKey } from '../types';
 import { Reveal } from '../components/Reveal';
-import { SchoolLogo } from '../components/SchoolLogo';
+import { PrincipalAvatar } from '../components/PrincipalAvatar';
 
 interface HomePageProps {
   onNavigate: (route: RouteKey) => void;
@@ -184,7 +184,12 @@ export function HomePage({ onNavigate, onSelectArticle, onOpenLightbox }: HomePa
                 <div className="relative rounded-3xl overflow-hidden bg-[#0B3B2E] text-white p-8 sm:p-10 shadow-xl ring-1 ring-[#C59B42]/30">
                   <div className="absolute inset-0 bg-khatam-dark opacity-90" />
                   <div className="relative z-10 flex flex-col items-center text-center">
-                    <SchoolLogo size="xl" className="mb-6 shadow-xl ring-2 ring-[#DEC07A]/50" />
+                    <PrincipalAvatar
+                      src={siteInfo.principalPhoto}
+                      name={siteInfo.principal}
+                      size="lg"
+                      className="mb-6"
+                    />
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#DEC07A] font-semibold">
                       {hc.principalBadge}
                     </p>

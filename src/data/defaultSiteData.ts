@@ -34,7 +34,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     enabled: true,
     label: 'Pengumuman',
     theme: 'gold',
-    speed: 'normal',
+    speed: 'slow',
     pauseOnHover: true,
     dismissible: true,
     items: [
@@ -66,11 +66,12 @@ export const DEFAULT_SITE_DATA: SiteData = {
   },
   siteInfo: {
     ...SCHOOL_INFO,
+    principalPhoto: '',
     logoImage: '/images/logo-ma.jpg',
     locationShort: 'Babulu · Penajam Paser Utara',
     portalLabel: 'Portal Yayasan',
     headerCtaLabel: 'Daftar PPDB',
-    floatingWaLabel: 'Tanya Panitia',
+    floatingWaLabel: 'Tanya Admin',
     floatingWaMessage:
       'Assalamu’alaikum, saya ingin bertanya mengenai informasi MA Bina Ul Muhajirin.',
     footerDescription:
